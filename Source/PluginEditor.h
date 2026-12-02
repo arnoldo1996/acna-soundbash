@@ -142,6 +142,7 @@ public:
 
     void paint (juce::Graphics&) override;
     void resized() override;
+    bool keyPressed (const juce::KeyPress&) override;
 
     void showPageForPreview (int index) { showPage (index); }
     void applyPaletteForPreview (int index) { applyPalette (index); }
@@ -152,6 +153,7 @@ private:
     void loadSampleFile();
     void updatePrograms();
     void applyPalette (int index);
+    void applyBrandPalette();
     void remapComponentColours (juce::Component& component);
     void updateDesignScale();
     void applyDesignTransform (juce::Component& component);

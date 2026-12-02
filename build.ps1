@@ -47,7 +47,7 @@ if ($projectVersion -ne "" -and $projectVersion -ne $previousVersion) {
     Write-Host "Project version is $projectVersion (was '$previousVersion'): forcing VST3 wrapper rebuild."
     Get-ChildItem (Join-Path $buildDir "SOUNDBASH_VST3.dir") -Recurse -Filter "juce_audio_plugin_client_VST3.obj" -ErrorAction SilentlyContinue |
         Remove-Item -Force
-    Remove-Item (Join-Path $buildDir "SOUNDBASH_artefacts\Release\VST3\SOUNDBASH.vst3\Contents\Resources\moduleinfo.json") -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $buildDir "SOUNDBASH_artefacts\Release\VST3\ACNA SOUNDBASH.vst3\Contents\Resources\moduleinfo.json") -Force -ErrorAction SilentlyContinue
 }
 
 Write-Host "Building VST3 and Standalone..."
@@ -78,6 +78,6 @@ if (-not $SkipTests) {
 
 Write-Host ""
 Write-Host "Build complete."
-Write-Host "  VST3:       $(Join-Path $buildDir 'SOUNDBASH_artefacts\Release\VST3\SOUNDBASH.vst3')"
-Write-Host "  Installed:  C:\Program Files\Common Files\VST3\SOUNDBASH.vst3"
-Write-Host "  Standalone: $(Join-Path $buildDir 'SOUNDBASH_artefacts\Release\Standalone\SOUNDBASH.exe')"
+Write-Host "  VST3:       $(Join-Path $buildDir 'SOUNDBASH_artefacts\Release\VST3\ACNA SOUNDBASH.vst3')"
+Write-Host "  Installed:  C:\Program Files\Common Files\VST3\ACNA SOUNDBASH.vst3"
+Write-Host "  Standalone: $(Join-Path $buildDir 'SOUNDBASH_artefacts\Release\Standalone\ACNA SOUNDBASH.exe')"

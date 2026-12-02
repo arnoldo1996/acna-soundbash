@@ -91,7 +91,7 @@ SOUNDBASH is a hybrid VST3 instrument/effect from ACNA AUDIO. It accepts live DA
 - Budget: ~12 seconds / 8 MB encoded; path relinking beyond the budget
 - `.sbpreset` XML user presets with the full state and embedded sample
 - Factory + user preset browser
-- User preset folder: `%APPDATA%\ACNA AUDIO\SOUNDBASH\Presets`
+- User preset folder: `Documents\ACNA Audio\SOUNDBASH\Presets`
 
 ### Interface and installation
 - Resizable editor: 960 × 615 to 1920 × 1230, locked 1280:820 aspect, uniform scaling of the 1280 × 820 design canvas

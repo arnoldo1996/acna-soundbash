@@ -18,12 +18,14 @@ else()
 endif()
 
 juce_add_plugin(SOUNDBASH
-    COMPANY_NAME "ACNA AUDIO"
+    COMPANY_NAME "ACNA Audio"
     BUNDLE_ID "audio.acna.soundbash"
     PLUGIN_MANUFACTURER_CODE Acna
-    PLUGIN_CODE Snbh
+    PLUGIN_CODE AcSb
     FORMATS VST3 Standalone
-    PRODUCT_NAME "SOUNDBASH"
+    PRODUCT_NAME "ACNA SOUNDBASH"
+    PLUGIN_CATEGORY "Instrument"
+    VST3_CATEGORIES "Fx;Instrument"
     DESCRIPTION "Hybrid granular spectral colour instrument and effect"
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT TRUE
@@ -31,7 +33,9 @@ juce_add_plugin(SOUNDBASH
     IS_MIDI_EFFECT FALSE
     EDITOR_WANTS_KEYBOARD_FOCUS TRUE
     COPY_PLUGIN_AFTER_BUILD TRUE
-)
+    ICON_BIG "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    ICON_SMALL "${CMAKE_CURRENT_SOURCE_DIR}/Assets/acna-icon.png"
+    )
 
 target_sources(SOUNDBASH PRIVATE
     Source/PluginProcessor.cpp

@@ -1,5 +1,6 @@
 #include "PluginEditor.h"
 
+#include "AcnaBrand.h"
 #include "UI/SoundbashTheme.h"
 
 #include <atomic>
@@ -1024,7 +1025,7 @@ SOUNDBASHAudioProcessorEditor::SOUNDBASHAudioProcessorEditor (SOUNDBASHAudioProc
     };
     addAndMakeVisible (paletteBox);
 
-    applyPalette (processor.getPaletteIndex());
+    applyBrandPalette();
 
     updatePrograms();
     showPage (0);
@@ -1154,11 +1155,7 @@ void SOUNDBASHAudioProcessorEditor::paint (juce::Graphics& g)
     g.setColour (juce::Colours::black.withAlpha (0.65f));
     g.drawHorizontalLine (61, 0.0f, (float) designWidth);
 
-    theme::drawLogo (g, { 20.0f, 13.0f, 30.0f, 37.0f });
-
-    g.setFont (theme::monoFont (7.5f, true));
-    g.setColour (theme::muted);
-    g.drawText ("ACNA AUDIO", 58, 8, 160, 10, juce::Justification::left);
+    acna::brand::drawMark (g, { 20.0f, 13.0f, 30.0f, 37.0f }, theme::text, theme::purple);
 
     g.setFont (theme::font (23.0f, true));
     g.setColour (theme::text);
@@ -1282,9 +1279,31 @@ void SOUNDBASHAudioProcessorEditor::remapComponentColours (juce::Component& comp
     component.repaint();
 }
 
+bool SOUNDBASHAudioProcessorEditor::keyPressed (const juce::KeyPress& key)
+{
+    if (acna::brandtheme::handleThemeKey (key))
+    {
+        applyBrandPalette();
+        return true;
+    }
+    return false;
+}
+
 void SOUNDBASHAudioProcessorEditor::applyPalette (int index)
 {
     theme::applyPalette (index);
+    lookAndFeel.refreshColours();
+    remapComponentColours (*this);
+
+    if (paletteBox.getSelectedItemIndex() != theme::currentPalette)
+        paletteBox.setSelectedItemIndex (theme::currentPalette, juce::dontSendNotification);
+
+    repaint();
+}
+
+void SOUNDBASHAudioProcessorEditor::applyBrandPalette()
+{
+    theme::applyBrandPalette (acna::brandtheme::currentMode);
     lookAndFeel.refreshColours();
     remapComponentColours (*this);
 
@@ -1313,7 +1332,7 @@ void SOUNDBASHAudioProcessorEditor::loadSampleFile()
             if (! processor.loadSample (file))
             {
                 juce::AlertWindow::showMessageBoxAsync (juce::MessageBoxIconType::WarningIcon,
-                                                        "SOUNDBASH",
+                                                        "ACNA SOUNDBASH",
                                                         "Could not read " + file.getFileName());
             }
         });

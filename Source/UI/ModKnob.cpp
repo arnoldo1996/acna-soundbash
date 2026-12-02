@@ -255,7 +255,7 @@ void ModKnob::itemDropped (const SourceDetails& details)
         {
             juce::AlertWindow::showMessageBoxAsync (
                 juce::MessageBoxIconType::WarningIcon,
-                "SOUNDBASH",
+                "ACNA SOUNDBASH",
                 "All eight modulation slots are in use. Clear a slot in the MATRIX tab first.");
         }
     }

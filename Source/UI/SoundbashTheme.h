@@ -2,6 +2,8 @@
 
 #include <juce_gui_basics/juce_gui_basics.h>
 
+#include "AcnaBrandTheme.h"
+
 #include <array>
 #include <cmath>
 
@@ -79,6 +81,7 @@ namespace soundbash::theme
 
     inline int currentPalette = 0;
     inline int paletteRevision = 0;
+    inline bool brandModeActive = false;
     inline std::array<juce::Colour, numPaletteSlots> previousColours {};
     inline bool hasPreviousColours = false;
 
@@ -141,6 +144,50 @@ namespace soundbash::theme
         previousColours = before;
         hasPreviousColours = true;
         currentPalette = clamped;
+        brandModeActive = false;
+        ++paletteRevision;
+    }
+
+    /** Brand System V1 slots for the active brand mode. */
+    inline std::array<juce::uint32, numPaletteSlots> brandSlots (acna::brandtheme::Mode mode)
+    {
+        const auto p = acna::brandtheme::makePalette (mode, acna::brandtheme::Product::Soundbash);
+        return {{
+            p.background.getARGB(), p.backgroundAlt.getARGB(),
+            p.surfaceAlt.getARGB(), p.surface.getARGB(), p.border.getARGB(),
+            p.text.getARGB(), p.textMuted.getARGB(),
+            p.accent.getARGB(), p.secondary.getARGB(), p.secondaryDim.getARGB(),
+            p.secondarySoft.getARGB(), p.warning.getARGB(), p.success.getARGB(),
+            p.accentSoft.getARGB(), juce::Colour (0xffb98a7a).getARGB(), p.danger.getARGB()
+        }};
+    }
+
+    inline void applyBrandPalette (acna::brandtheme::Mode mode)
+    {
+        const auto before = currentColours();
+        const auto slots = brandSlots (mode);
+
+        backgroundTop    = juce::Colour (slots[(size_t) slotBackgroundTop]);
+        backgroundBottom = juce::Colour (slots[(size_t) slotBackgroundBottom]);
+        panelTop         = juce::Colour (slots[(size_t) slotPanelTop]);
+        panelBottom      = juce::Colour (slots[(size_t) slotPanelBottom]);
+        panelEdge        = juce::Colour (slots[(size_t) slotPanelEdge]);
+        text             = juce::Colour (slots[(size_t) slotText]);
+        muted            = juce::Colour (slots[(size_t) slotMuted]);
+        purple           = juce::Colour (slots[(size_t) slotPurple]);
+        violet           = juce::Colour (slots[(size_t) slotViolet]);
+        magenta          = juce::Colour (slots[(size_t) slotMagenta]);
+        cyan             = juce::Colour (slots[(size_t) slotCyan]);
+        amber            = juce::Colour (slots[(size_t) slotAmber]);
+        lime             = juce::Colour (slots[(size_t) slotLime]);
+        orange           = juce::Colour (slots[(size_t) slotOrange]);
+        pink             = juce::Colour (slots[(size_t) slotPink]);
+        red              = juce::Colour (slots[(size_t) slotRed]);
+
+        previousColours = before;
+        hasPreviousColours = true;
+        currentPalette = -1;
+        brandModeActive = true;
         ++paletteRevision;
     }
 
@@ -156,6 +203,25 @@ namespace soundbash::theme
             for (int i = 0; i < numPaletteSlots; ++i)
             {
                 const juce::Colour candidate (palette.argb[(size_t) i]);
+                const int dr = std::abs ((int) candidate.getRed() - (int) colour.getRed());
+                const int dg = std::abs ((int) candidate.getGreen() - (int) colour.getGreen());
+                const int db = std::abs ((int) candidate.getBlue() - (int) colour.getBlue());
+                const int distance = dr * dr + dg * dg + db * db;
+
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    bestIndex = i;
+                }
+            }
+        }
+
+        if (brandModeActive)
+        {
+            const auto slots = brandSlots (acna::brandtheme::currentMode);
+            for (int i = 0; i < numPaletteSlots; ++i)
+            {
+                const juce::Colour candidate (slots[(size_t) i]);
                 const int dr = std::abs ((int) candidate.getRed() - (int) colour.getRed());
                 const int dg = std::abs ((int) candidate.getGreen() - (int) colour.getGreen());
                 const int db = std::abs ((int) candidate.getBlue() - (int) colour.getBlue());

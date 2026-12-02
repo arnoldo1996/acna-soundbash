@@ -1,5 +1,6 @@
 #include "Components.h"
 
+#include "AcnaUserPaths.h"
 #include "ModulationEngine.h"
 #include "PluginProcessor.h"
 #include "SoundbashTheme.h"
@@ -2012,12 +2013,7 @@ PresetBrowserPage::~PresetBrowserPage() = default;
 
 juce::File PresetBrowserPage::presetDirectory() const
 {
-    auto directory = juce::File::getSpecialLocation (juce::File::userApplicationDataDirectory)
-                         .getChildFile ("ACNA AUDIO")
-                         .getChildFile ("SOUNDBASH")
-                         .getChildFile ("Presets");
-    directory.createDirectory();
-    return directory;
+    return acna::userpaths::presets ("SOUNDBASH");
 }
 
 void PresetBrowserPage::refresh()
@@ -2095,7 +2091,7 @@ bool PresetBrowserPage::savePresetToFile (const juce::File& file)
     juce::XmlElement preset ("SOUNDBASH_PRESET");
     preset.setAttribute ("version", 1);
     preset.setAttribute ("name", file.getFileNameWithoutExtension());
-    preset.setAttribute ("author", "ACNA AUDIO");
+    preset.setAttribute ("author", "ACNA Audio");
 
     auto* stateElement = preset.createNewChildElement ("STATE");
     stateElement->addTextElement (state.toBase64Encoding());

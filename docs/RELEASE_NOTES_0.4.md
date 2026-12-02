@@ -84,7 +84,7 @@ DELAY → CHORUS → REVERB → STEREO WIDTH/PAN → OUTPUT
 - New **BROWSER** tab.
 - Factory presets and user presets in one list.
 - User preset folder:
-  `%APPDATA%\ACNA AUDIO\SOUNDBASH\Presets`
+  `Documents\ACNA Audio\SOUNDBASH\Presets`
 - Preset format: `.sbpreset` XML containing the full state base64.
 - Actions: LOAD, SAVE AS, DELETE, REFRESH.
 - Double-click a row to load.

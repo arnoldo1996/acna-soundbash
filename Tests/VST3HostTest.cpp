@@ -40,7 +40,7 @@ int main (int argc, char** argv)
     else
     {
         pluginFile = juce::File::getCurrentWorkingDirectory()
-                         .getChildFile ("build/SOUNDBASH_artefacts/Release/VST3/SOUNDBASH.vst3");
+                         .getChildFile ("build/SOUNDBASH_artefacts/Release/VST3/ACNA SOUNDBASH.vst3");
     }
 
     check (pluginFile.exists(), "VST3 bundle exists: " + pluginFile.getFullPathName());
@@ -57,7 +57,7 @@ int main (int argc, char** argv)
             format->findAllTypesForFile (descriptions, pluginFile.getFullPathName());
 
             if (descriptions.isEmpty())
-                format->findAllTypesForFile (descriptions, pluginFile.getChildFile ("Contents/x86_64-win/SOUNDBASH.vst3").getFullPathName());
+                format->findAllTypesForFile (descriptions, pluginFile.getChildFile ("Contents/x86_64-win/ACNA SOUNDBASH.vst3").getFullPathName());
         }
     }
 

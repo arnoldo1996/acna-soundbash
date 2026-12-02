@@ -1,4 +1,4 @@
-# SOUNDBASH — ACNA AUDIO
+# ACNA SOUNDBASH — ACNA Audio
 
 **Hybrid granular / spectral colour instrument and effect.**
 SOUNDBASH combines granular source movement, deep STFT manipulation, harmonic reconstruction, formant shaping, a split-band harmonic exciter, a modulation matrix and a post-colour FX rack.
@@ -185,7 +185,7 @@ Post-colour, pre-output, with a user-orderable insert chain:
 ### Preset browser
 - **BROWSER** tab with factory programs and user presets.
 - User presets are stored in:
-  `%APPDATA%\ACNA AUDIO\SOUNDBASH\Presets`
+  `Documents\ACNA Audio\SOUNDBASH\Presets`
 - Save, load, delete and refresh `.sbpreset` files.
 - Each preset contains the full plugin state, including the embedded sample when applicable.
 - Double-click a preset to load it; the 12 factory programs remain available in the header.

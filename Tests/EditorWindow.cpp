@@ -28,7 +28,7 @@ class SoundbashEditorWindow final : public juce::DocumentWindow
 {
 public:
     explicit SoundbashEditorWindow (std::unique_ptr<juce::AudioProcessorEditor> editor)
-        : DocumentWindow ("SOUNDBASH", juce::Colour (0xff07080c),
+        : DocumentWindow ("ACNA SOUNDBASH", juce::Colour (0xff07080c),
                           juce::DocumentWindow::allButtons)
     {
         setUsingNativeTitleBar (true);
