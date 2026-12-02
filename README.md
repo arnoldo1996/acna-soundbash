@@ -246,10 +246,6 @@ A phase-coherent STFT with selectable 512 / 1024 / 2048 / 4096-point FFT and 75%
 
 ![SOUNDBASH resized large](docs/soundbash_resized_large.png)
 
-**Modulation rings**
-
-![SOUNDBASH modulation rings](docs/soundbash_modulation_rings.png)
-
 ---
 
 ## Signal flow
